@@ -1,0 +1,20 @@
+{
+  "status": "ACCEPT",
+  "month": "2024-07",
+  "month_source": "file_name",
+  "revenue_total": 1282849.82,
+  "revenue_sum_of_rounded_cells": 1282849.82,
+  "trips_total": 51811,
+  "collected_revenue_excl_codes_3_4_6": 1280489.91,
+  "rows": 155,
+  "flags": [],
+  "warnings": [
+    "1,609 trips have NULL payment_type (reported as 'not recorded')"
+  ],
+  "attempts": 1,
+  "excluded_out_of_month": {
+    "rows": 26,
+    "revenue": 1192.65
+  },
+  "file_kind": "green"
+}

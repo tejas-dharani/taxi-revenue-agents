@@ -1,0 +1,39 @@
+{
+  "status": "ACCEPT_WITH_FLAGS",
+  "month": "2025-01",
+  "month_source": "file_name",
+  "revenue_total": 89004415.5,
+  "revenue_sum_of_rounded_cells": 89004415.5,
+  "trips_total": 3475204,
+  "collected_revenue_excl_codes_3_4_6": 87973161.72,
+  "rows": 156,
+  "flags": [
+    {
+      "code": "OUTLIER_ROWS",
+      "detail": "1 row(s) with |total_amount| > 5,000; kept in revenue. Largest 863,380.37 on 2025-01-20 code 4",
+      "rows": [
+        {
+          "day": "2025-01-20",
+          "payment_type": 4,
+          "amount": 863380.37,
+          "cell_revenue": 867599.88,
+          "share_of_cell": 0.9951
+        }
+      ]
+    },
+    {
+      "code": "CHECKER_FLAG",
+      "detail": "On January 1, five dispute records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201314 seconds netted \u2212$1,803.00, or 26.12% of the cell\u2019s \u2212$6,901.58.; On January 22, four no-charge records with zero mileage and the same pickup and drop-off zone contributed $1,654.00, or 28.21% of the cell\u2019s $5,864.19.; On January 28, four no-charge records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201313 seconds reduced the cell by $1,502.00, equivalent to 78.25% of its reported $1,919.40."
+    }
+  ],
+  "warnings": [
+    "15.5% of trips have payment_type 0 (flex fare / unknown)",
+    "3 rows with |total_amount| > 1,000"
+  ],
+  "attempts": 1,
+  "excluded_out_of_month": {
+    "rows": 22,
+    "revenue": 611.3
+  },
+  "file_kind": "yellow"
+}

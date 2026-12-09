@@ -1,0 +1,94 @@
+{
+  "month": "2024-07",
+  "month_source": "file_name",
+  "checks": [
+    {
+      "name": "grand_total",
+      "gating": true,
+      "passed": true,
+      "expected": 1282849.82,
+      "actual": 1282849.82,
+      "detail": "in-month SUM(total_amount); tolerance 0.78"
+    },
+    {
+      "name": "trip_count",
+      "gating": true,
+      "passed": true,
+      "expected": 51811,
+      "actual": 51811,
+      "detail": ""
+    },
+    {
+      "name": "all_cells",
+      "gating": true,
+      "passed": true,
+      "expected": "155 cells match",
+      "actual": "155 match",
+      "detail": "{\"cells_compared\": 155, \"mismatches\": []}"
+    },
+    {
+      "name": "cells_in_month_unique_complete",
+      "gating": true,
+      "passed": true,
+      "expected": {
+        "month": "2024-07",
+        "cells": 155
+      },
+      "actual": {
+        "cells": 155,
+        "days_outside_month": [],
+        "duplicates": 0,
+        "missing_cells": [],
+        "extra_cells": []
+      },
+      "detail": "month from file_name"
+    },
+    {
+      "name": "payment_codes_known",
+      "gating": true,
+      "passed": true,
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "actual": [],
+      "detail": "any non-NULL code outside 0-6 fails"
+    },
+    {
+      "name": "outliers",
+      "gating": false,
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": "{\"threshold\": 5000.0, \"rows\": [], \"rows_over_1000\": 0}"
+    },
+    {
+      "name": "code_0_share",
+      "gating": false,
+      "passed": true,
+      "expected": null,
+      "actual": 0.0,
+      "detail": "share of trips with payment_type 0 (flex fare / unknown)"
+    }
+  ],
+  "flags": [],
+  "warnings": [
+    "1,609 trips have NULL payment_type (reported as 'not recorded')"
+  ],
+  "reconciled_total": 1282849.82,
+  "reconciled_trips": 51811,
+  "reconciled_collected": 1280489.91,
+  "llm_review": {
+    "verdict": "accept",
+    "reasons": [
+      "Additional SQL checks found no new issue that met both materiality thresholds for any day and payment-type cell."
+    ]
+  },
+  "refusal": null,
+  "verdict": "ACCEPT"
+}

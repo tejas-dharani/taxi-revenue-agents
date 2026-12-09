@@ -1,0 +1,26 @@
+{
+  "status": "ACCEPT_WITH_FLAGS",
+  "month": "2024-01",
+  "month_source": "file_name",
+  "revenue_total": 79455941.5,
+  "revenue_sum_of_rounded_cells": 79455941.5,
+  "trips_total": 2964606,
+  "collected_revenue_excl_codes_3_4_6": 79201650.38,
+  "rows": 155,
+  "flags": [
+    {
+      "code": "CHECKER_FLAG",
+      "detail": "On January 20, 2024, four no-charge records with zero distance, zero duration, and zero recorded passengers account for $13,500.00 of the cell\u2019s $18,203.28 (74.16%)."
+    }
+  ],
+  "warnings": [
+    "4.7% of trips have payment_type 0 (flex fare / unknown)",
+    "7 rows with |total_amount| > 1,000"
+  ],
+  "attempts": 1,
+  "excluded_out_of_month": {
+    "rows": 18,
+    "revenue": 442.78
+  },
+  "file_kind": "yellow"
+}

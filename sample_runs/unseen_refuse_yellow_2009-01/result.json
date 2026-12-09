@@ -1,0 +1,10 @@
+{
+  "status": "REFUSE",
+  "refusal": {
+    "code": "UNSUPPORTED_SCHEMA",
+    "detail": "pre-2011 yellow schema (Trip_Pickup_DateTime / Total_Amt / text Payment_Type); we will not guess a text-to-code mapping"
+  },
+  "attempts": 0,
+  "excluded_out_of_month": null,
+  "file_kind": "yellow_pre2011"
+}

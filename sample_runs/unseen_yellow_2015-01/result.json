@@ -1,0 +1,38 @@
+{
+  "status": "ACCEPT_WITH_FLAGS",
+  "month": "2015-01",
+  "month_source": "file_name",
+  "revenue_total": 192496041.64,
+  "revenue_sum_of_rounded_cells": 192496041.62,
+  "trips_total": 12741035,
+  "collected_revenue_excl_codes_3_4_6": 191909638.14,
+  "rows": 126,
+  "flags": [
+    {
+      "code": "OUTLIER_ROWS",
+      "detail": "1 row(s) with |total_amount| > 5,000; kept in revenue. Largest 3,950,611.60 on 2015-01-18 code 1",
+      "rows": [
+        {
+          "day": "2015-01-18",
+          "payment_type": 1,
+          "amount": 3950611.6,
+          "cell_revenue": 7999665.24,
+          "share_of_cell": 0.4938
+        }
+      ]
+    },
+    {
+      "code": "CHECKER_FLAG",
+      "detail": "On January 7, nine disputed trips with implausibly short JFK flat-rate or negotiated rides, including an $875.80 charge for 0.6 miles, account for $1,398.70 (28.63% of the cell\u2019s $4,886.00).; On January 13, seven disputed trips with unusually short JFK flat-rate records, an $85.33 toll, or a $780.30 charge for a 78-second ride account for $1,182.43 (25.27% of the cell\u2019s $4,678.95).; On January 19, nine disputed trips with unusually short JFK flat-rate or negotiated rides, including a $750.31 charge for 0.2 miles, account for $1,235.73 (32.52% of the cell\u2019s $3,800.01).; On January 20, nine disputed trips with unusually short ride records or unusually high tolls, including toll entries of $750.00 and $305.38, account for $1,556.08 (31.37% of the cell\u2019s $4,960.32)."
+    }
+  ],
+  "warnings": [
+    "9 rows with |total_amount| > 1,000"
+  ],
+  "attempts": 1,
+  "excluded_out_of_month": {
+    "rows": 0,
+    "revenue": 0.0
+  },
+  "file_kind": "yellow"
+}

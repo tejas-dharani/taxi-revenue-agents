@@ -1,0 +1,10 @@
+{
+  "status": "REFUSE",
+  "refusal": {
+    "code": "NO_PAYMENT_TYPE",
+    "detail": "FHV file: no payment_type column, so revenue by payment type cannot be computed (and we will not infer it)"
+  },
+  "attempts": 0,
+  "excluded_out_of_month": null,
+  "file_kind": "fhv"
+}

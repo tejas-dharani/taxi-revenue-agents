@@ -1,0 +1,115 @@
+{
+  "month": "2025-01",
+  "month_source": "file_name",
+  "checks": [
+    {
+      "name": "grand_total",
+      "gating": true,
+      "passed": true,
+      "expected": 89004415.5,
+      "actual": 89004415.5,
+      "detail": "in-month SUM(total_amount); tolerance 0.78"
+    },
+    {
+      "name": "trip_count",
+      "gating": true,
+      "passed": true,
+      "expected": 3475204,
+      "actual": 3475204,
+      "detail": ""
+    },
+    {
+      "name": "all_cells",
+      "gating": true,
+      "passed": true,
+      "expected": "156 cells match",
+      "actual": "156 match",
+      "detail": "{\"cells_compared\": 156, \"mismatches\": []}"
+    },
+    {
+      "name": "cells_in_month_unique_complete",
+      "gating": true,
+      "passed": true,
+      "expected": {
+        "month": "2025-01",
+        "cells": 156
+      },
+      "actual": {
+        "cells": 156,
+        "days_outside_month": [],
+        "duplicates": 0,
+        "missing_cells": [],
+        "extra_cells": []
+      },
+      "detail": "month from file_name"
+    },
+    {
+      "name": "payment_codes_known",
+      "gating": true,
+      "passed": true,
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "actual": [],
+      "detail": "any non-NULL code outside 0-6 fails"
+    },
+    {
+      "name": "outliers",
+      "gating": false,
+      "passed": false,
+      "expected": 0,
+      "actual": 1,
+      "detail": "{\"threshold\": 5000.0, \"rows\": [{\"day\": \"2025-01-20\", \"payment_type\": 4, \"amount\": 863380.37, \"cell_revenue\": 867599.88, \"share_of_cell\": 0.9951}], \"rows_over_1000\": 3}"
+    },
+    {
+      "name": "code_0_share",
+      "gating": false,
+      "passed": true,
+      "expected": null,
+      "actual": 0.1554,
+      "detail": "share of trips with payment_type 0 (flex fare / unknown)"
+    }
+  ],
+  "flags": [
+    {
+      "code": "OUTLIER_ROWS",
+      "detail": "1 row(s) with |total_amount| > 5,000; kept in revenue. Largest 863,380.37 on 2025-01-20 code 4",
+      "rows": [
+        {
+          "day": "2025-01-20",
+          "payment_type": 4,
+          "amount": 863380.37,
+          "cell_revenue": 867599.88,
+          "share_of_cell": 0.9951
+        }
+      ]
+    },
+    {
+      "code": "CHECKER_FLAG",
+      "detail": "On January 1, five dispute records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201314 seconds netted \u2212$1,803.00, or 26.12% of the cell\u2019s \u2212$6,901.58.; On January 22, four no-charge records with zero mileage and the same pickup and drop-off zone contributed $1,654.00, or 28.21% of the cell\u2019s $5,864.19.; On January 28, four no-charge records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201313 seconds reduced the cell by $1,502.00, equivalent to 78.25% of its reported $1,919.40."
+    }
+  ],
+  "warnings": [
+    "15.5% of trips have payment_type 0 (flex fare / unknown)",
+    "3 rows with |total_amount| > 1,000"
+  ],
+  "reconciled_total": 89004415.5,
+  "reconciled_trips": 3475204,
+  "reconciled_collected": 87973161.72,
+  "llm_review": {
+    "verdict": "flag",
+    "reasons": [
+      "On January 1, five dispute records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201314 seconds netted \u2212$1,803.00, or 26.12% of the cell\u2019s \u2212$6,901.58.",
+      "On January 22, four no-charge records with zero mileage and the same pickup and drop-off zone contributed $1,654.00, or 28.21% of the cell\u2019s $5,864.19.",
+      "On January 28, four no-charge records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201313 seconds reduced the cell by $1,502.00, equivalent to 78.25% of its reported $1,919.40."
+    ]
+  },
+  "refusal": null,
+  "verdict": "ACCEPT_WITH_FLAGS"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "ACCEPT_WITH_FLAGS",
+  "month": "2025-01",
+  "month_source": "file_name",
+  "revenue_total": 1092872.88,
+  "revenue_sum_of_rounded_cells": 1092872.88,
+  "trips_total": 48283,
+  "collected_revenue_excl_codes_3_4_6": 1091148.43,
+  "rows": 154,
+  "flags": [
+    {
+      "code": "CHECKER_FLAG",
+      "detail": "In the \u201cnot recorded\u201d cells for January 9, 16, 23, 28, and 30, trips with no itemized congestion surcharge had totals $2.75 or $3.50 above the sum of recorded charges; those trips accounted for $1,034.22 (40.70%), $1,330.44 (42.73%), $1,139.66 (55.40%), $1,010.69 (46.99%), and $1,134.52 (53.79%) of the respective cells."
+    }
+  ],
+  "warnings": [
+    "1,836 trips have NULL payment_type (reported as 'not recorded')"
+  ],
+  "attempts": 1,
+  "excluded_out_of_month": {
+    "rows": 43,
+    "revenue": 949.48
+  },
+  "file_kind": "green"
+}

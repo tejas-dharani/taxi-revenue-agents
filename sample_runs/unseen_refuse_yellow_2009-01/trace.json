@@ -1,0 +1,68 @@
+{
+  "file": "../data_unseen/yellow_tripdata_2009-01.parquet",
+  "started_utc": "2026-12-09T16:44:27+00:00",
+  "duration_s": 0.08,
+  "result": {
+    "status": "REFUSE",
+    "refusal": {
+      "code": "UNSUPPORTED_SCHEMA",
+      "detail": "pre-2011 yellow schema (Trip_Pickup_DateTime / Total_Amt / text Payment_Type); we will not guess a text-to-code mapping"
+    },
+    "attempts": 0,
+    "excluded_out_of_month": null,
+    "file_kind": "yellow_pre2011"
+  },
+  "events": [
+    {
+      "t_s": 0.08,
+      "kind": "node",
+      "node": "profile",
+      "profile": {
+        "file": "../data_unseen/yellow_tripdata_2009-01.parquet",
+        "file_size_bytes": 469759995,
+        "columns": {
+          "vendor_name": "VARCHAR",
+          "trip_pickup_datetime": "VARCHAR",
+          "trip_dropoff_datetime": "VARCHAR",
+          "passenger_count": "BIGINT",
+          "trip_distance": "DOUBLE",
+          "start_lon": "DOUBLE",
+          "start_lat": "DOUBLE",
+          "rate_code": "DOUBLE",
+          "store_and_forward": "DOUBLE",
+          "end_lon": "DOUBLE",
+          "end_lat": "DOUBLE",
+          "payment_type": "VARCHAR",
+          "fare_amt": "DOUBLE",
+          "surcharge": "DOUBLE",
+          "mta_tax": "DOUBLE",
+          "tip_amt": "DOUBLE",
+          "tolls_amt": "DOUBLE",
+          "total_amt": "DOUBLE"
+        },
+        "kind": "yellow_pre2011",
+        "row_count": 14092413
+      }
+    },
+    {
+      "t_s": 0.08,
+      "kind": "node",
+      "node": "schema_gate",
+      "decision": "refuse",
+      "refusal": {
+        "code": "UNSUPPORTED_SCHEMA",
+        "detail": "pre-2011 yellow schema (Trip_Pickup_DateTime / Total_Amt / text Payment_Type); we will not guess a text-to-code mapping"
+      }
+    },
+    {
+      "t_s": 0.08,
+      "kind": "node",
+      "node": "report",
+      "status": "REFUSE",
+      "refusal": {
+        "code": "UNSUPPORTED_SCHEMA",
+        "detail": "pre-2011 yellow schema (Trip_Pickup_DateTime / Total_Amt / text Payment_Type); we will not guess a text-to-code mapping"
+      }
+    }
+  ]
+}

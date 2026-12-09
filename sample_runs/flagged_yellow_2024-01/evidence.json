@@ -1,0 +1,100 @@
+{
+  "month": "2024-01",
+  "month_source": "file_name",
+  "checks": [
+    {
+      "name": "grand_total",
+      "gating": true,
+      "passed": true,
+      "expected": 79455941.5,
+      "actual": 79455941.5,
+      "detail": "in-month SUM(total_amount); tolerance 0.78"
+    },
+    {
+      "name": "trip_count",
+      "gating": true,
+      "passed": true,
+      "expected": 2964606,
+      "actual": 2964606,
+      "detail": ""
+    },
+    {
+      "name": "all_cells",
+      "gating": true,
+      "passed": true,
+      "expected": "155 cells match",
+      "actual": "155 match",
+      "detail": "{\"cells_compared\": 155, \"mismatches\": []}"
+    },
+    {
+      "name": "cells_in_month_unique_complete",
+      "gating": true,
+      "passed": true,
+      "expected": {
+        "month": "2024-01",
+        "cells": 155
+      },
+      "actual": {
+        "cells": 155,
+        "days_outside_month": [],
+        "duplicates": 0,
+        "missing_cells": [],
+        "extra_cells": []
+      },
+      "detail": "month from file_name"
+    },
+    {
+      "name": "payment_codes_known",
+      "gating": true,
+      "passed": true,
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "actual": [],
+      "detail": "any non-NULL code outside 0-6 fails"
+    },
+    {
+      "name": "outliers",
+      "gating": false,
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": "{\"threshold\": 5000.0, \"rows\": [], \"rows_over_1000\": 7}"
+    },
+    {
+      "name": "code_0_share",
+      "gating": false,
+      "passed": true,
+      "expected": null,
+      "actual": 0.0473,
+      "detail": "share of trips with payment_type 0 (flex fare / unknown)"
+    }
+  ],
+  "flags": [
+    {
+      "code": "CHECKER_FLAG",
+      "detail": "On January 20, 2024, four no-charge records with zero distance, zero duration, and zero recorded passengers account for $13,500.00 of the cell\u2019s $18,203.28 (74.16%)."
+    }
+  ],
+  "warnings": [
+    "4.7% of trips have payment_type 0 (flex fare / unknown)",
+    "7 rows with |total_amount| > 1,000"
+  ],
+  "reconciled_total": 79455941.5,
+  "reconciled_trips": 2964606,
+  "reconciled_collected": 79201650.38,
+  "llm_review": {
+    "verdict": "flag",
+    "reasons": [
+      "On January 20, 2024, four no-charge records with zero distance, zero duration, and zero recorded passengers account for $13,500.00 of the cell\u2019s $18,203.28 (74.16%)."
+    ]
+  },
+  "refusal": null,
+  "verdict": "ACCEPT_WITH_FLAGS"
+}

@@ -1,0 +1,478 @@
+{
+  "file": "data/yellow_tripdata_2025-01.parquet",
+  "started_utc": "2026-12-09T16:41:47+00:00",
+  "duration_s": 46.53,
+  "result": {
+    "status": "ACCEPT_WITH_FLAGS",
+    "month": "2025-01",
+    "month_source": "file_name",
+    "revenue_total": 89004415.5,
+    "revenue_sum_of_rounded_cells": 89004415.5,
+    "trips_total": 3475204,
+    "collected_revenue_excl_codes_3_4_6": 87973161.72,
+    "rows": 156,
+    "flags": [
+      {
+        "code": "OUTLIER_ROWS",
+        "detail": "1 row(s) with |total_amount| > 5,000; kept in revenue. Largest 863,380.37 on 2025-01-20 code 4",
+        "rows": [
+          {
+            "day": "2025-01-20",
+            "payment_type": 4,
+            "amount": 863380.37,
+            "cell_revenue": 867599.88,
+            "share_of_cell": 0.9951
+          }
+        ]
+      },
+      {
+        "code": "CHECKER_FLAG",
+        "detail": "On January 1, five dispute records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201314 seconds netted \u2212$1,803.00, or 26.12% of the cell\u2019s \u2212$6,901.58.; On January 22, four no-charge records with zero mileage and the same pickup and drop-off zone contributed $1,654.00, or 28.21% of the cell\u2019s $5,864.19.; On January 28, four no-charge records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201313 seconds reduced the cell by $1,502.00, equivalent to 78.25% of its reported $1,919.40."
+      }
+    ],
+    "warnings": [
+      "15.5% of trips have payment_type 0 (flex fare / unknown)",
+      "3 rows with |total_amount| > 1,000"
+    ],
+    "attempts": 1,
+    "excluded_out_of_month": {
+      "rows": 22,
+      "revenue": 611.3
+    },
+    "file_kind": "yellow"
+  },
+  "events": [
+    {
+      "t_s": 0.36,
+      "kind": "node",
+      "node": "profile",
+      "profile": {
+        "file": "data/yellow_tripdata_2025-01.parquet",
+        "file_size_bytes": 59158238,
+        "columns": {
+          "vendorid": "INTEGER",
+          "tpep_pickup_datetime": "TIMESTAMP",
+          "tpep_dropoff_datetime": "TIMESTAMP",
+          "passenger_count": "BIGINT",
+          "trip_distance": "DOUBLE",
+          "ratecodeid": "BIGINT",
+          "store_and_fwd_flag": "VARCHAR",
+          "pulocationid": "INTEGER",
+          "dolocationid": "INTEGER",
+          "payment_type": "BIGINT",
+          "fare_amount": "DOUBLE",
+          "extra": "DOUBLE",
+          "mta_tax": "DOUBLE",
+          "tip_amount": "DOUBLE",
+          "tolls_amount": "DOUBLE",
+          "improvement_surcharge": "DOUBLE",
+          "total_amount": "DOUBLE",
+          "congestion_surcharge": "DOUBLE",
+          "airport_fee": "DOUBLE",
+          "cbd_congestion_fee": "DOUBLE"
+        },
+        "kind": "yellow",
+        "row_count": 3475226,
+        "pickup_column": "tpep_pickup_datetime",
+        "nulls": {
+          "tpep_pickup_datetime": 0,
+          "payment_type": 0,
+          "total_amount": 0
+        },
+        "pickup_range": [
+          "2024-12-31 20:47:55",
+          "2025-02-01 00:00:44"
+        ],
+        "revenue_range": [
+          -901.0,
+          863380.37
+        ],
+        "payment_codes": {
+          "0": 540149,
+          "1": 2444393,
+          "2": 390429,
+          "3": 23773,
+          "4": 76481,
+          "5": 1
+        },
+        "top_pickup_months": {
+          "2025-01": 3475204,
+          "2024-12": 21,
+          "2025-02": 1
+        },
+        "expected_month": "2025-01",
+        "month_source": "file_name",
+        "modal_data_month": "2025-01",
+        "out_of_month": {
+          "rows": 22,
+          "revenue": 611.3
+        }
+      }
+    },
+    {
+      "t_s": 0.36,
+      "kind": "node",
+      "node": "schema_gate",
+      "decision": "pass",
+      "refusal": null
+    },
+    {
+      "t_s": 0.36,
+      "kind": "node",
+      "node": "build",
+      "attempt": 1,
+      "feedback": null
+    },
+    {
+      "t_s": 2.79,
+      "kind": "model",
+      "agent": "builder",
+      "model": "anthropic:claude-opus-5-5"
+    },
+    {
+      "t_s": 4.12,
+      "kind": "llm",
+      "agent": "builder",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "profile_file",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "t_s": 6.56,
+      "kind": "llm",
+      "agent": "builder",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "run_sql",
+          "args": {
+            "sql": "SELECT tpep_pickup_datetime, payment_type, total_amount, fare_amount, trip_distance FROM trips WHERE abs(total_amount)>5000 ORDER BY total_amount DESC"
+          }
+        }
+      ]
+    },
+    {
+      "t_s": 6.62,
+      "kind": "sql",
+      "agent": "builder",
+      "sql": "SELECT tpep_pickup_datetime, payment_type, total_amount, fare_amount, trip_distance FROM trips WHERE abs(total_amount)>5000 ORDER BY total_amount DESC",
+      "row_count": 1,
+      "ms": 64.9
+    },
+    {
+      "t_s": 9.4,
+      "kind": "llm",
+      "agent": "builder",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "submit_answer",
+          "args": {
+            "sql": "SELECT CAST(tpep_pickup_datetime AS DATE) AS day, CAST(payment_type AS INTEGER) AS payment_type, COUNT(*) AS trips, ROUND(SUM(total_amount), 2) AS revenue\nFROM trips\nWHERE tpep_pickup_datetime >= TIMESTAMP '2025-01-01' AND tpep_pickup_datetime < TIMESTAMP '2025-02-01'\nGROUP BY 1, 2\nORDER BY day, payment_type NULLS LAST"
+          }
+        }
+      ]
+    },
+    {
+      "t_s": 9.47,
+      "kind": "sql",
+      "agent": "builder",
+      "sql": "SELECT CAST(tpep_pickup_datetime AS DATE) AS day, CAST(payment_type AS INTEGER) AS payment_type, COUNT(*) AS trips, ROUND(SUM(total_amount), 2) AS revenue\nFROM trips\nWHERE tpep_pickup_datetime >= TIMESTAMP '2025-01-01' AND tpep_pickup_datetime < TIMESTAMP '2025-02-01'\nGROUP BY 1, 2\nORDER BY day, payment_type NULLS LAST",
+      "row_count": 156,
+      "ms": 62.9
+    },
+    {
+      "t_s": 9.47,
+      "kind": "tool_result",
+      "agent": "builder",
+      "tool": "submit_answer",
+      "ok": true,
+      "final": true
+    },
+    {
+      "t_s": 9.47,
+      "kind": "builder_output",
+      "sql": "SELECT CAST(tpep_pickup_datetime AS DATE) AS day, CAST(payment_type AS INTEGER) AS payment_type, COUNT(*) AS trips, ROUND(SUM(total_amount), 2) AS revenue\nFROM trips\nWHERE tpep_pickup_datetime >= TIMESTAMP '2025-01-01' AND tpep_pickup_datetime < TIMESTAMP '2025-02-01'\nGROUP BY 1, 2\nORDER BY day, payment_type NULLS LAST",
+      "rows": 156
+    },
+    {
+      "t_s": 9.47,
+      "kind": "node",
+      "node": "check",
+      "input_fields": [
+        "file_path",
+        "output_table",
+        "rules"
+      ],
+      "rows": 156
+    },
+    {
+      "t_s": 10.3,
+      "kind": "model",
+      "agent": "checker",
+      "model": "openai:gpt-6.2-sol"
+    },
+    {
+      "t_s": 10.38,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM trips WHERE tpep_pickup_datetime >= DATE '2025-01-01' AND tpep_pickup_datetime < DATE '2025-02-01'",
+      "row_count": 1,
+      "ms": 45.0
+    },
+    {
+      "t_s": 10.41,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "SELECT COUNT(*) FROM trips WHERE tpep_pickup_datetime >= DATE '2025-01-01' AND tpep_pickup_datetime < DATE '2025-02-01'",
+      "row_count": 1,
+      "ms": 33.5
+    },
+    {
+      "t_s": 10.48,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "SELECT CAST(tpep_pickup_datetime AS DATE), CAST(payment_type AS INTEGER), COUNT(*), ROUND(COALESCE(SUM(total_amount), 0), 2) FROM trips WHERE tpep_pickup_datetime >= DATE '2025-01-01' AND tpep_pickup_datetime < DATE '2025-02-01' GROUP BY 1, 2",
+      "row_count": 156,
+      "ms": 62.3
+    },
+    {
+      "t_s": 10.53,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "SELECT CAST(tpep_pickup_datetime AS DATE), CAST(payment_type AS INTEGER), total_amount FROM trips WHERE tpep_pickup_datetime >= DATE '2025-01-01' AND tpep_pickup_datetime < DATE '2025-02-01' AND ABS(total_amount) > 5000.0 ORDER BY ABS(total_amount) DESC",
+      "row_count": 1,
+      "ms": 54.6
+    },
+    {
+      "t_s": 10.58,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "SELECT COUNT(*) FROM trips WHERE tpep_pickup_datetime >= DATE '2025-01-01' AND tpep_pickup_datetime < DATE '2025-02-01' AND ABS(total_amount) > 1000.0",
+      "row_count": 1,
+      "ms": 47.0
+    },
+    {
+      "t_s": 10.58,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "SELECT COUNT(*) FROM trips WHERE tpep_pickup_datetime >= DATE '2025-01-01' AND tpep_pickup_datetime < DATE '2025-02-01' AND total_amount IS NULL",
+      "row_count": 1,
+      "ms": 2.7
+    },
+    {
+      "t_s": 10.64,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "SELECT ROUND(COALESCE(SUM(total_amount), 0), 2) FROM trips WHERE tpep_pickup_datetime >= DATE '2025-01-01' AND tpep_pickup_datetime < DATE '2025-02-01' AND (payment_type IS NULL OR CAST(payment_type AS INTEGER) NOT IN (3, 4, 6))",
+      "row_count": 1,
+      "ms": 57.0
+    },
+    {
+      "t_s": 15.42,
+      "kind": "llm",
+      "agent": "checker",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "run_sql",
+          "args": {
+            "sql": "SELECT * FROM trips LIMIT 2"
+          }
+        }
+      ]
+    },
+    {
+      "t_s": 15.49,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "SELECT * FROM trips LIMIT 2",
+      "row_count": 2,
+      "ms": 62.5
+    },
+    {
+      "t_s": 21.8,
+      "kind": "llm",
+      "agent": "checker",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "run_sql",
+          "args": {
+            "sql": "WITH b AS (SELECT *, CAST(tpep_pickup_datetime AS DATE) AS day FROM trips WHERE tpep_pickup_datetime >= '2025-01-01' AND tpep_pickup_datetime < '2025-02-01'), a AS (SELECT day,payment_type,COUNT(*) n,ROUND(SUM(total_amount),2) rev, ROUND(SUM(CASE WHEN ABS(total_amount) BETWEEN 200 AND 5000 THEN total_amount ELSE 0 END),2) large, ROUND(SUM(CASE WHEN ABS(total_amount) <= 5000 AND ABS(total_amount-(COALESCE(fare_amount,0)+COALESCE(extra,0)+COALESCE(mta_tax,0)+COALESCE(tip_amount,0)+COALESCE(tolls_amount,0)+COALESCE(improvement_surcharge,0)+COALESCE(congestion_surcharge,0)+COALESCE(airport_fee,0)+COALESCE(cbd_congestion_fee,0))) > 5 THEN total_amount ELSE 0 END),2) mismatch, ROUND(SUM(CASE WHEN tpep_dropoff_datetime < tpep_pickup_datetime AND ABS(total_amount)<=5000 THEN total_amount ELSE 0 END),2) backwards FROM b GROUP BY day,payment_type) SELECT * FROM a WHERE (ABS(large)>=1000 AND ABS(large)>=.25*ABS(rev)) OR (ABS(mismatch)>=1000 AND ABS(mismatch)>=.25*ABS(rev)) OR (ABS(backwards)>=1000 AND ABS(backwards)>=.25*ABS(rev)) ORDER BY day,payment_type"
+          }
+        }
+      ]
+    },
+    {
+      "t_s": 22.01,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "WITH b AS (SELECT *, CAST(tpep_pickup_datetime AS DATE) AS day FROM trips WHERE tpep_pickup_datetime >= '2025-01-01' AND tpep_pickup_datetime < '2025-02-01'), a AS (SELECT day,payment_type,COUNT(*) n,ROUND(SUM(total_amount),2) rev, ROUND(SUM(CASE WHEN ABS(total_amount) BETWEEN 200 AND 5000 THEN total_amount ELSE 0 END),2) large, ROUND(SUM(CASE WHEN ABS(total_amount) <= 5000 AND ABS(total_amount-(COALESCE(fare_amount,0)+COALESCE(extra,0)+COALESCE(mta_tax,0)+COALESCE(tip_amount,0)+COALESCE(tolls_amount,0)+COALESCE(improvement_surcharge,0)+COALESCE(congestion_surcharge,0)+COALESCE(airport_fee,0)+COALESCE(cbd_congestion_fee,0))) > 5 THEN total_amount ELSE 0 END),2) mismatch, ROUND(SUM(CASE WHEN tpep_dropoff_datetime < tpep_pickup_datetime AND ABS(total_amount)<=5000 THEN total_amount ELSE 0 END),2) backwards FROM b GROUP BY day,payment_type) SELECT * FROM a WHERE (ABS(large)>=1000 AND ABS(large)>=.25*ABS(rev)) OR (ABS(mismatch)>=1000 AND ABS(mismatch)>=.25*ABS(rev)) OR (ABS(backwards)>=1000 AND ABS(backwards)>=.25*ABS(rev)) ORDER BY day,payment_type",
+      "row_count": 3,
+      "ms": 208.8
+    },
+    {
+      "t_s": 26.84,
+      "kind": "llm",
+      "agent": "checker",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "run_sql",
+          "args": {
+            "sql": "SELECT CAST(tpep_pickup_datetime AS DATE) day, payment_type, tpep_pickup_datetime,tpep_dropoff_datetime, vendorid, trip_distance,ratecodeid,pulocationid,dolocationid,fare_amount,extra,mta_tax,tip_amount,tolls_amount,improvement_surcharge,congestion_surcharge,airport_fee,cbd_congestion_fee,total_amount FROM trips WHERE ((CAST(tpep_pickup_datetime AS DATE)='2025-01-01' AND payment_type=4) OR (CAST(tpep_pickup_datetime AS DATE) IN ('2025-01-22','2025-01-28') AND payment_type=3)) AND ABS(total_amount)>=200 ORDER BY day,ABS(total_amount) DESC"
+          }
+        }
+      ]
+    },
+    {
+      "t_s": 26.85,
+      "kind": "tool_result",
+      "agent": "checker",
+      "tool": "run_sql",
+      "ok": false,
+      "error": "Parser Error: syntax error at or near \"day\"\n\nLINE 1: SELECT CAST(tpep_pickup_datetime AS DATE) day, payment_type, tpep_pickup_datetime,tpep_dropoff_datetime...\n                                                  ^^^"
+    },
+    {
+      "t_s": 31.08,
+      "kind": "llm",
+      "agent": "checker",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "run_sql",
+          "args": {
+            "sql": "SELECT CAST(tpep_pickup_datetime AS DATE) AS day, payment_type, tpep_pickup_datetime,tpep_dropoff_datetime, vendorid, trip_distance,ratecodeid,pulocationid,dolocationid,fare_amount,extra,mta_tax,tip_amount,tolls_amount,improvement_surcharge,congestion_surcharge,airport_fee,cbd_congestion_fee,total_amount FROM trips WHERE ((CAST(tpep_pickup_datetime AS DATE)='2025-01-01' AND payment_type=4) OR (CAST(tpep_pickup_datetime AS DATE) IN ('2025-01-22','2025-01-28') AND payment_type=3)) AND ABS(total_amount)>=200 ORDER BY day,ABS(total_amount) DESC"
+          }
+        }
+      ]
+    },
+    {
+      "t_s": 31.24,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "SELECT CAST(tpep_pickup_datetime AS DATE) AS day, payment_type, tpep_pickup_datetime,tpep_dropoff_datetime, vendorid, trip_distance,ratecodeid,pulocationid,dolocationid,fare_amount,extra,mta_tax,tip_amount,tolls_amount,improvement_surcharge,congestion_surcharge,airport_fee,cbd_congestion_fee,total_amount FROM trips WHERE ((CAST(tpep_pickup_datetime AS DATE)='2025-01-01' AND payment_type=4) OR (CAST(tpep_pickup_datetime AS DATE) IN ('2025-01-22','2025-01-28') AND payment_type=3)) AND ABS(total_amount)>=200 ORDER BY day,ABS(total_amount) DESC",
+      "row_count": 21,
+      "ms": 155.9
+    },
+    {
+      "t_s": 35.81,
+      "kind": "llm",
+      "agent": "checker",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "run_sql",
+          "args": {
+            "sql": "WITH a AS (SELECT CAST(tpep_pickup_datetime AS DATE) AS day,payment_type,ROUND(SUM(total_amount),2) rev, COUNT(*) FILTER (WHERE trip_distance=0 AND ABS(total_amount) BETWEEN 200 AND 5000) n, ROUND(SUM(total_amount) FILTER (WHERE trip_distance=0 AND ABS(total_amount) BETWEEN 200 AND 5000),2) suspect FROM trips WHERE tpep_pickup_datetime >= '2025-01-01' AND tpep_pickup_datetime < '2025-02-01' GROUP BY 1,2) SELECT *, ROUND(100*ABS(suspect)/NULLIF(ABS(rev),0),2) pct FROM a WHERE ABS(suspect)>=1000 AND ABS(suspect)>=.25*ABS(rev) ORDER BY day,payment_type"
+          }
+        }
+      ]
+    },
+    {
+      "t_s": 35.9,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "WITH a AS (SELECT CAST(tpep_pickup_datetime AS DATE) AS day,payment_type,ROUND(SUM(total_amount),2) rev, COUNT(*) FILTER (WHERE trip_distance=0 AND ABS(total_amount) BETWEEN 200 AND 5000) n, ROUND(SUM(total_amount) FILTER (WHERE trip_distance=0 AND ABS(total_amount) BETWEEN 200 AND 5000),2) suspect FROM trips WHERE tpep_pickup_datetime >= '2025-01-01' AND tpep_pickup_datetime < '2025-02-01' GROUP BY 1,2) SELECT *, ROUND(100*ABS(suspect)/NULLIF(ABS(rev),0),2) pct FROM a WHERE ABS(suspect)>=1000 AND ABS(suspect)>=.25*ABS(rev) ORDER BY day,payment_type",
+      "row_count": 3,
+      "ms": 93.1
+    },
+    {
+      "t_s": 41.95,
+      "kind": "llm",
+      "agent": "checker",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "run_sql",
+          "args": {
+            "sql": "WITH b AS (SELECT *,CAST(tpep_pickup_datetime AS DATE) AS day FROM trips WHERE tpep_pickup_datetime >= '2025-01-01' AND tpep_pickup_datetime < '2025-02-01'), c AS (SELECT day,payment_type,ROUND(SUM(total_amount),2) rev FROM b GROUP BY 1,2), s AS (SELECT day,payment_type,pulocationid,COUNT(*) n, ROUND(SUM(total_amount),2) sus, MIN(date_diff('second',tpep_pickup_datetime,tpep_dropoff_datetime)) min_seconds,MAX(date_diff('second',tpep_pickup_datetime,tpep_dropoff_datetime)) max_seconds FROM b WHERE trip_distance=0 AND ratecodeid=5 AND pulocationid=dolocationid AND ABS(total_amount) BETWEEN 200 AND 5000 GROUP BY 1,2,3) SELECT s.*,c.rev,ROUND(100*ABS(sus)/NULLIF(ABS(rev),0),2) pct FROM s JOIN c USING (day,payment_type) WHERE ABS(sus)>=1000 AND ABS(sus)>=.25*ABS(rev) ORDER BY day,payment_type"
+          }
+        }
+      ]
+    },
+    {
+      "t_s": 42.09,
+      "kind": "sql",
+      "agent": "checker",
+      "sql": "WITH b AS (SELECT *,CAST(tpep_pickup_datetime AS DATE) AS day FROM trips WHERE tpep_pickup_datetime >= '2025-01-01' AND tpep_pickup_datetime < '2025-02-01'), c AS (SELECT day,payment_type,ROUND(SUM(total_amount),2) rev FROM b GROUP BY 1,2), s AS (SELECT day,payment_type,pulocationid,COUNT(*) n, ROUND(SUM(total_amount),2) sus, MIN(date_diff('second',tpep_pickup_datetime,tpep_dropoff_datetime)) min_seconds,MAX(date_diff('second',tpep_pickup_datetime,tpep_dropoff_datetime)) max_seconds FROM b WHERE trip_distance=0 AND ratecodeid=5 AND pulocationid=dolocationid AND ABS(total_amount) BETWEEN 200 AND 5000 GROUP BY 1,2,3) SELECT s.*,c.rev,ROUND(100*ABS(sus)/NULLIF(ABS(rev),0),2) pct FROM s JOIN c USING (day,payment_type) WHERE ABS(sus)>=1000 AND ABS(sus)>=.25*ABS(rev) ORDER BY day,payment_type",
+      "row_count": 3,
+      "ms": 137.5
+    },
+    {
+      "t_s": 46.52,
+      "kind": "llm",
+      "agent": "checker",
+      "wrap_up": false,
+      "text": "",
+      "tool_calls": [
+        {
+          "name": "submit_verdict",
+          "args": {
+            "verdict": "flag",
+            "reasons": [
+              "On January 1, five dispute records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201314 seconds netted \u2212$1,803.00, or 26.12% of the cell\u2019s \u2212$6,901.58.",
+              "On January 22, four no-charge records with zero mileage and the same pickup and drop-off zone contributed $1,654.00, or 28.21% of the cell\u2019s $5,864.19.",
+              "On January 28, four no-charge records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201313 seconds reduced the cell by $1,502.00, equivalent to 78.25% of its reported $1,919.40."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "t_s": 46.52,
+      "kind": "tool_result",
+      "agent": "checker",
+      "tool": "submit_verdict",
+      "ok": true,
+      "final": true
+    },
+    {
+      "t_s": 46.52,
+      "kind": "checker_verdict",
+      "verdict": "ACCEPT_WITH_FLAGS",
+      "checks": {
+        "grand_total": true,
+        "trip_count": true,
+        "all_cells": true,
+        "cells_in_month_unique_complete": true,
+        "payment_codes_known": true,
+        "outliers": false,
+        "code_0_share": true
+      },
+      "flags": [
+        "OUTLIER_ROWS",
+        "CHECKER_FLAG"
+      ],
+      "llm_review": {
+        "verdict": "flag",
+        "reasons": [
+          "On January 1, five dispute records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201314 seconds netted \u2212$1,803.00, or 26.12% of the cell\u2019s \u2212$6,901.58.",
+          "On January 22, four no-charge records with zero mileage and the same pickup and drop-off zone contributed $1,654.00, or 28.21% of the cell\u2019s $5,864.19.",
+          "On January 28, four no-charge records with zero mileage, the same pickup and drop-off zone, and durations of 4\u201313 seconds reduced the cell by $1,502.00, equivalent to 78.25% of its reported $1,919.40."
+        ]
+      }
+    },
+    {
+      "t_s": 46.52,
+      "kind": "node",
+      "node": "report",
+      "status": "ACCEPT_WITH_FLAGS",
+      "refusal": null
+    }
+  ]
+}

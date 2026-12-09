@@ -1,0 +1,57 @@
+{
+  "file": "data/fhv_tripdata_2024-01.parquet",
+  "started_utc": "2026-12-09T16:43:01+00:00",
+  "duration_s": 0.08,
+  "result": {
+    "status": "REFUSE",
+    "refusal": {
+      "code": "NO_PAYMENT_TYPE",
+      "detail": "FHV file: no payment_type column, so revenue by payment type cannot be computed (and we will not infer it)"
+    },
+    "attempts": 0,
+    "excluded_out_of_month": null,
+    "file_kind": "fhv"
+  },
+  "events": [
+    {
+      "t_s": 0.08,
+      "kind": "node",
+      "node": "profile",
+      "profile": {
+        "file": "data/fhv_tripdata_2024-01.parquet",
+        "file_size_bytes": 15023585,
+        "columns": {
+          "dispatching_base_num": "VARCHAR",
+          "pickup_datetime": "TIMESTAMP",
+          "dropoff_datetime": "TIMESTAMP",
+          "pulocationid": "BIGINT",
+          "dolocationid": "BIGINT",
+          "sr_flag": "BIGINT",
+          "affiliated_base_number": "VARCHAR"
+        },
+        "kind": "fhv",
+        "row_count": 1290116
+      }
+    },
+    {
+      "t_s": 0.08,
+      "kind": "node",
+      "node": "schema_gate",
+      "decision": "refuse",
+      "refusal": {
+        "code": "NO_PAYMENT_TYPE",
+        "detail": "FHV file: no payment_type column, so revenue by payment type cannot be computed (and we will not infer it)"
+      }
+    },
+    {
+      "t_s": 0.08,
+      "kind": "node",
+      "node": "report",
+      "status": "REFUSE",
+      "refusal": {
+        "code": "NO_PAYMENT_TYPE",
+        "detail": "FHV file: no payment_type column, so revenue by payment type cannot be computed (and we will not infer it)"
+      }
+    }
+  ]
+}
